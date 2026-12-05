@@ -14,6 +14,7 @@ import { useChatWebSocket } from "../store/use-chat-websocket";
 
 import { MessageBubble } from "./message-bubble";
 import { useFriendsList } from "@/features/friends/store/selectors";
+import { useChatStore } from "../store/chat-store";
 
 export function ChatPanel() {
   const user = useAuthStore((state) => state.user);
@@ -73,6 +74,10 @@ export function ChatPanel() {
       setContent("");
     } catch (error) {
       console.error("Failed to send message:", error);
+      useChatStore.getState().setError({
+        code: "send_failed",
+        message: "Chat is reconnecting. Please try again in a moment.",
+      });
     } finally {
       setSending(false);
     }

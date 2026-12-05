@@ -7,6 +7,7 @@ import { websocketManager } from "@/lib/websocket";
 
 import {
   CHAT_EVENT_MESSAGE,
+  CHAT_EVENT_ERROR,
   ChatMessageEvent,
   ChatMessageWebSocketEvent,
 } from "./types";
@@ -29,6 +30,14 @@ export function useChatWebSocket() {
 
     const unsubscribe = websocketManager.subscribe(
       (message) => {
+        if (message.type === CHAT_EVENT_ERROR) {
+          const payload = message.payload as { code?: string; message?: string };
+          useChatStore.getState().setError({
+            code: payload.code ?? "chat_error",
+            message: payload.message ?? "Chat message could not be sent",
+          });
+          return;
+        }
         if (message.type !== CHAT_EVENT_MESSAGE) {
           return;
         }

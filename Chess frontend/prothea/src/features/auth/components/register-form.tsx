@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { registerSchema } from "../schemas/register-schema";
 import { useRegister } from "../hooks/use-register";
 
@@ -73,6 +74,14 @@ export function RegisterForm() {
 
         <div className="absolute bottom-0 right-0 h-150 w-150 rounded-full bg-zinc-700/20 blur-3xl" />
       </div>
+
+      <Link
+        href="/"
+        className="absolute left-6 top-6 z-20 inline-flex items-center gap-2 rounded-lg border border-amber-100/30 bg-zinc-900/95 px-5 py-3 text-base font-semibold text-amber-100 shadow-lg shadow-black/40 transition hover:border-amber-100/60 hover:bg-zinc-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+      >
+        <span aria-hidden="true" className="text-xl leading-none">←</span>
+        Back to home
+      </Link>
 
       {/* Register Card */}
       <Card className="relative z-10 w-full max-w-lg border-zinc-700 bg-zinc-900/90 py-4 shadow-2xl backdrop-blur">
